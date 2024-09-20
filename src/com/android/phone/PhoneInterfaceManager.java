@@ -241,7 +241,6 @@ import com.android.internal.telephony.uicc.UiccPort;
 import com.android.internal.telephony.uicc.UiccProfile;
 import com.android.internal.telephony.uicc.UiccSlot;
 import com.android.internal.telephony.util.LocaleUtils;
-import com.android.internal.telephony.util.TelephonyUtils;
 import com.android.internal.telephony.util.VoicemailNotificationSettingsUtil;
 import com.android.internal.util.FunctionalUtils;
 import com.android.internal.util.HexDump;
@@ -12735,15 +12734,18 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
 
         Context context = getPhoneFromSubIdOrDefault(subId).getContext();
 
-        UserHandle userHandle = null;
+        UserHandle mainUser = null;
+        Context userContext = null;
         final long identity = Binder.clearCallingIdentity();
         try {
-            userHandle = TelephonyUtils.getSubscriptionUserHandle(context, subId);
+            mainUser = mUserManager.getMainUser();
+            userContext = context.createContextAsUser(mainUser, 0);
+            Log.d(LOG_TAG, "getDefaultRespondViaMessageApplication: mainUser = " + mainUser);
         } finally {
             Binder.restoreCallingIdentity(identity);
         }
-        return SmsApplication.getDefaultRespondViaMessageApplicationAsUser(context,
-                updateIfNeeded, userHandle);
+        return SmsApplication.getDefaultRespondViaMessageApplicationAsUser(userContext,
+                updateIfNeeded, mainUser);
     }
 
     /**
