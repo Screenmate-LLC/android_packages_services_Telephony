@@ -217,13 +217,13 @@ public class VoicemailSettingsActivity extends PreferenceActivity
         getWindow().addSystemFlags(
                 android.view.WindowManager.LayoutParams
                         .SYSTEM_FLAG_HIDE_NON_SYSTEM_OVERLAY_WINDOWS);
-        // Make sure we are running as the primary user only
+        // Make sure we are running as the main user only
         UserManager userManager = getApplicationContext().getSystemService(UserManager.class);
-        if (!userManager.isPrimaryUser()) {
-           Toast.makeText(this, R.string.voice_number_setting_primary_user_only,
-                   Toast.LENGTH_SHORT).show();
-           finish();
-           return;
+        if (!userManager.isAdminUser()) { // TODO: or isMainUser?
+            Toast.makeText(this, R.string.voice_number_setting_primary_user_only,
+                    Toast.LENGTH_SHORT).show();
+            finish();
+            return;
         }
         // Show the voicemail preference in onResume if the calling intent specifies the
         // ACTION_ADD_VOICEMAIL action.
