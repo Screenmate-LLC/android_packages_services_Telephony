@@ -11216,7 +11216,7 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
         // In fact, the current code acquires way too many,
         // and probably has lurking deadlocks.
 
-        if (Binder.getCallingUid() != Process.SYSTEM_UID) {
+        if (!UserHandle.isSameApp(Binder.getCallingUid(), Process.SYSTEM_UID)) {
             throw new SecurityException("Only the OS may call notifyUserActivity()");
         }
 
@@ -12255,7 +12255,7 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
 
     private static void validateSignalStrengthUpdateRequest(Context context,
             SignalStrengthUpdateRequest request, int callingUid) {
-        if (callingUid == Process.PHONE_UID || callingUid == Process.SYSTEM_UID) {
+        if (UserHandle.isSameApp(callingUid, Process.PHONE_UID) || UserHandle.isSameApp(callingUid, Process.SYSTEM_UID)) {
             // phone/system process do not have further restriction on request
             return;
         }

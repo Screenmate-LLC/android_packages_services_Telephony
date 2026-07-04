@@ -1754,8 +1754,8 @@ public class CarrierConfigLoader extends ICarrierConfigLoader.Stub {
     private void enforceCallerIsSystemOrRequestingPackage(@NonNull String requestingPackage)
             throws SecurityException {
         final int callingUid = Binder.getCallingUid();
-        if (callingUid == Process.ROOT_UID || callingUid == Process.SYSTEM_UID
-                || callingUid == Process.SHELL_UID || callingUid == Process.PHONE_UID) {
+        if (UserHandle.isSameApp(callingUid, Process.ROOT_UID) || UserHandle.isSameApp(callingUid, Process.SYSTEM_UID)
+                || UserHandle.isSameApp(callingUid, Process.SHELL_UID) || UserHandle.isSameApp(callingUid, Process.PHONE_UID)) {
             // Bug reports (dumpstate.cpp) run as SHELL, and let some other privileged UIDs through
             // as well.
             return;
