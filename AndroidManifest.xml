@@ -519,6 +519,7 @@
                 android:configChanges="orientation|screenSize|keyboardHidden"
                 android:excludeFromRecents="true"
                 android:launchMode="singleInstance"
+                android:showForAllUsers="true"
                 android:theme="@style/Empty">
         </activity>
 

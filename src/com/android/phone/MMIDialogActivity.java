@@ -25,6 +25,7 @@ import android.os.Handler;
 import android.os.Message;
 import android.telephony.SubscriptionManager;
 import android.util.Log;
+import android.view.WindowManager;
 
 import com.android.internal.telephony.CallManager;
 import com.android.internal.telephony.MmiCode;
@@ -51,6 +52,10 @@ public class MMIDialogActivity extends Activity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Always started in the user 0 phone process (android:showForAllUsers); the dialog
+        // windows need the flag too so they are visible to the foreground user.
+        getWindow().addPrivateFlags(
+                WindowManager.LayoutParams.SYSTEM_FLAG_SHOW_FOR_ALL_USERS);
         Intent intent = getIntent();
         int subId = intent.getIntExtra(PhoneConstants.SUBSCRIPTION_KEY,
                 SubscriptionManager.DEFAULT_SUBSCRIPTION_ID);

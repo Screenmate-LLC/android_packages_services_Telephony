@@ -286,6 +286,8 @@ public class PhoneUtils {
             pd.setCancelable(false);
             pd.setIndeterminate(true);
             pd.getWindow().addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            pd.getWindow().addPrivateFlags(
+                    WindowManager.LayoutParams.SYSTEM_FLAG_SHOW_FOR_ALL_USERS);
 
             pd.show();
 
@@ -602,6 +604,10 @@ public class PhoneUtils {
         ussdDialog.getWindow().setType(windowType);
         ussdDialog.getWindow().addFlags(
                 WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+        // The phone process always runs as user 0, so its system windows would otherwise be
+        // invisible to the foreground user.
+        ussdDialog.getWindow().addPrivateFlags(
+                WindowManager.LayoutParams.SYSTEM_FLAG_SHOW_FOR_ALL_USERS);
 
         if (sUssdMsg.length() != 0) {
             sUssdMsg.insert(0, "\n")

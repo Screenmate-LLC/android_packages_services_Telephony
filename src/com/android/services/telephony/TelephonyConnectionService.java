@@ -2297,7 +2297,9 @@ public class TelephonyConnectionService extends ConnectionService {
             if (SubscriptionManager.isValidSubscriptionId(subId)) {
                 SubscriptionManager.putSubscriptionIdExtra(intent, subId);
             }
-            startActivityAsUser(intent, UserHandle.CURRENT);
+            // MMIDialogActivity needs PhoneGlobals, which only exists in the user 0 phone
+            // process; it is showForAllUsers so the foreground user still sees it.
+            startActivityAsUser(intent, UserHandle.SYSTEM);
         }
         return disconnectCause;
     }
