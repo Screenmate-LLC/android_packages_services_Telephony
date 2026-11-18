@@ -9506,6 +9506,14 @@ public class PhoneInterfaceManager extends ITelephony.Stub {
                 .getPackageManager();
 
         String packageName = pm.getNameForUid(uid);
+        if (packageName == null) {
+            // getNameForUid() filters by the phone process user, so it hides packages
+            // which are not installed in the system user (HSUM).
+            String[] packages = pm.getPackagesForUid(uid);
+            if (packages != null && packages.length > 0) {
+                packageName = packages[0];
+            }
+        }
         if (UserHandle.isSameApp(uid, Process.ROOT_UID) && packageName == null) {
             // Downstream WorkSource attribution inside the RIL requires both a UID and package name
             // to be set for wakelock tracking, otherwise RIL requests fail with a runtime
